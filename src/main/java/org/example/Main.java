@@ -32,16 +32,6 @@ public class Main extends Application {
         fullscreenItem.setAccelerator(new KeyCodeCombination(KeyCode.F11));
         exitFullscreenItem.setAccelerator(new KeyCodeCombination(KeyCode.ESCAPE));
 
-        menu.getItems().add(openItem);
-        menu.getItems().add(fullscreenItem);
-        menu.getItems().add(exitFullscreenItem);
-        menuBar.getMenus().add(menu);
-
-        fileChooser = new FileChooser();
-
-        player = new Player();
-        player.setTop(menuBar);
-
         openItem.setOnAction(event -> {
             if (player.player != null) {
                 player.player.pause();
@@ -56,9 +46,18 @@ public class Main extends Application {
                 }
             }
         });
-
         fullscreenItem.setOnAction(e -> toggleFullscreen(stage));
         exitFullscreenItem.setOnAction(e -> toggleFullscreen(stage));
+
+        menu.getItems().add(openItem);
+        menu.getItems().add(fullscreenItem);
+        menu.getItems().add(exitFullscreenItem);
+        menuBar.getMenus().add(menu);
+
+        fileChooser = new FileChooser();
+
+        player = new Player();
+        player.setTop(menuBar);
 
         Scene scene = new Scene(player, 1280, 720, BLACK);
         stage.setScene(scene);
