@@ -18,6 +18,7 @@ public class MediaBar extends HBox {
     Slider timeSlider = new Slider();
     Slider volumeSlider = new Slider();
     Button playButton = new Button("||");
+    Button fullscreenButton = new Button("⛶");
     Label volumeLabel = new Label("Volume:");
     MediaPlayer player;
 
@@ -35,8 +36,12 @@ public class MediaBar extends HBox {
 
         HBox.setHgrow(timeSlider, Priority.ALWAYS);
         playButton.setPrefWidth(30);
+        fullscreenButton.setPrefWidth(30);
+        fullscreenButton.setOnAction(e -> {
+            fireEvent(new FullscreenRequestEvent());
+        });
 
-        getChildren().addAll(playButton, timeSlider, volumeLabel, volumeSlider);
+        getChildren().addAll(playButton, timeSlider, volumeLabel, volumeSlider, fullscreenButton);
 
         initListeners();
 
