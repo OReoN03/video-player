@@ -1,4 +1,4 @@
-package org.example;
+package org.example.event;
 
 import javafx.event.Event;
 import javafx.event.EventType;
