@@ -6,7 +6,7 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaView;
 
-public class Player extends BorderPane {
+public class PlayerView extends BorderPane {
 
     private final Pane mediaPane = new Pane();
     private final MediaBar mediaBar = new MediaBar(null);
@@ -15,7 +15,7 @@ public class Player extends BorderPane {
     private MediaPlayer mediaPlayer;
     private MediaView mediaView;
 
-    public Player() {
+    public PlayerView() {
         mediaPane.setStyle("-fx-background-color: #bfc2c7;");
         setCenter(mediaPane);
         setBottom(mediaBar);
@@ -25,7 +25,7 @@ public class Player extends BorderPane {
         mediaPane.heightProperty().addListener((obs, old, h) -> centerMediaView());
     }
 
-    public Player(String fileName) {
+    public PlayerView(String fileName) {
         this();
         loadMedia(fileName);
     }
